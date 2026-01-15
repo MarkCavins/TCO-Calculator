@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS vs. On-Premises TCO Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TCO Calculator</h1>
+            <p class="subtitle">Compare the 10-year cost of SaaS vs. On-Premises infrastructure.</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Configuration</h2>
+                <form id="tco-form">
+                    <div class="form-group">
+                        <label for="deviceCount">Device Count</label>
+                        <input type="number" id="deviceCount" name="deviceCount" value="200" min="200" required>
+                        <span class="error-message" id="deviceCountError">Minimum device count is 200.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hardwareSpend">Hardware Spend ($)</label>
+                        <input type="number" id="hardwareSpend" name="hardwareSpend" min="0" placeholder="e.g. 50000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="softwareSpend">Software Spend ($)</label>
+                        <input type="number" id="softwareSpend" name="softwareSpend" min="0" placeholder="e.g. 20000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storageSpend">Storage Spend ($)</label>
+                        <input type="number" id="storageSpend" name="storageSpend" min="0" placeholder="e.g. 10000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fteSpend">FTE (Personnel) Spend ($)</label>
+                        <input type="number" id="fteSpend" name="fteSpend" min="100000" placeholder="e.g. 120000" required>
+                        <small id="fteFeedback" class="helper-text"></small>
+                        <span class="error-message" id="fteSpendError">Minimum FTE spend is $100,000.</span>
+                    </div>
+
+                    <button type="submit" id="calculateBtn">Calculate Savings</button>
+                </form>
+            </section>
+
+            <section class="results-section">
+                <div class="chart-container">
+                    <canvas id="tcoChart"></canvas>
+                </div>
+                <div id="summaryResults" class="summary-results hidden">
+                    <h3>10-Year Projected Savings</h3>
+                    <p id="savingsAmount" class="savings-amount"></p>
+                    <p id="contactMessage" class="contact-message hidden">For a detailed savings analysis, please contact us at <a href="mailto:mdcavins@gmail.com">mdcavins@gmail.com</a></p>
+                    <p class="footnote">Inflation rates based on standard industry averages for hardware maintenance and IT labor costs.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs (Optional for this specific implementation if we just use fetch, but good practice if we add Auth later) -->
+    <!-- We will stick to fetch for simplicity as per plan -->
+    <script src="script.js"></script>
+</body>
+</html>
